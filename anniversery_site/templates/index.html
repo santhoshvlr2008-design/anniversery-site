@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our First Year Together ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #d63384;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-top: 20px;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        .heart {
+            font-size: 4rem;
+            animation: bounce 1s infinite alternate;
+            margin-top: 20px;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        /* Music Player Styling */
+        .music-container {
+            margin: 20px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+        }
+        /* Photo Gallery Styling */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        .photo-card {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        .photo-card:nth-child(even) {
+            transform: rotate(3deg);
+        }
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+        }
+        .photo-card img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .caption {
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart">❤️</div>
+    <h1>Happy 1st Anniversary!</h1>
+    <p>365 days of beautiful memories, and a lifetime more to go.</p>
+
+    <!-- Background Music Section -->
+    <div class="music-container">
+        <p style="margin: 0 0 10px 0; font-size: 0.9rem; font-weight: bold;">Press Play for Our Song 🎵</p>
+        <audio controls autoplay loop>
+            <source src="{{ url_for('static', filename='song1.mp3') }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Photo Gallery Section -->
+    <div class="gallery">
+        <div class="photo-card">
+            <img src="{{ url_for('static', filename='photo1.jpg') }}" alt="Our First Date">
+            <div class="caption">Where it all started 🥰</div>
+        </div>
+        <div class="photo-card">
+            <img src="{{ url_for('static', filename='photo2.jpg') }}" alt="Favorite Memory">
+            <div class="caption">My favorite day with you 📸</div>
+        </div>
+        <div class="photo-card">
+            <img src="{{ url_for('static', filename='photo3.jpg') }}" alt="Recent Photo">
+            <div class="caption">Forever to go 💍</div>
+        </div>
+    </div>
+
+</body>
+</html>
